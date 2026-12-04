@@ -1,0 +1,248 @@
+{
+  "model_version": "hgb-1.0.0",
+  "trained_at_utc": "2026-12-04T09:32:40Z",
+  "threshold": 0.08011330522821697,
+  "threshold_block": 0.7786703288449569,
+  "target_precision": 0.8,
+  "fp_cost": 25.0,
+  "hyperparameters": {
+    "positive_class_weight": 5,
+    "max_leaf_nodes": 7,
+    "l2_regularization": 10.0,
+    "learning_rate": 0.1,
+    "max_iter": 150,
+    "min_samples_leaf": 20
+  },
+  "train_window_steps": [
+    1,
+    504
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "rows": 210314,
+      "frauds": 768,
+      "fraud_rate_pct": 0.365,
+      "steps": "1-504"
+    },
+    {
+      "split": "val",
+      "rows": 39608,
+      "frauds": 186,
+      "fraud_rate_pct": 0.47,
+      "steps": "505-600"
+    },
+    {
+      "split": "test",
+      "rows": 50078,
+      "frauds": 173,
+      "fraud_rate_pct": 0.345,
+      "steps": "601-720"
+    }
+  ],
+  "heuristic_rule": {
+    "amount_threshold": 152863.74,
+    "prior": 0.003651682722025162,
+    "hit_score": 0.9
+  },
+  "known_types": [
+    "PAYMENT",
+    "CASH_IN",
+    "CASH_OUT",
+    "TRANSFER",
+    "DEBIT"
+  ],
+  "winsor_bounds": {
+    "amount": [
+      126.82878000000001,
+      2931370.1590500134
+    ],
+    "log_amount": [
+      4.850691688524292,
+      14.89098076579895
+    ],
+    "hour_of_day": [
+      0.0,
+      23.0
+    ],
+    "dest_is_merchant": [
+      0.0,
+      1.0
+    ],
+    "oldbalance_org": [
+      0.0,
+      10470430.702670218
+    ],
+    "newbalance_orig": [
+      0.0,
+      9294528.204490066
+    ],
+    "oldbalance_dest": [
+      0.0,
+      9362002.987250071
+    ],
+    "newbalance_dest": [
+      0.0,
+      9557912.662660005
+    ],
+    "orig_balance_error": [
+      -2936427.4489599997,
+      0.010000000125728548
+    ],
+    "dest_balance_error": [
+      -0.010000000125728548,
+      1764355.6698800283
+    ],
+    "amount_to_orig_balance": [
+      0.019103221033665956,
+      875762.2099600078
+    ],
+    "drains_account": [
+      0.0,
+      1.0
+    ]
+  },
+  "metrics": {
+    "heuristic_rule": {
+      "val": {
+        "pr_auc": 0.015323404367720077,
+        "roc_auc": 0.645954881369117,
+        "recall_at_p80": 0.0,
+        "threshold": 0.5,
+        "precision": 0.03657817109144543,
+        "recall": 0.3333333333333333,
+        "f1_macro": 0.5216015218832762,
+        "tp": 62,
+        "fp": 1633,
+        "fn": 124,
+        "tn": 37789,
+        "cost": 30752222.669999998,
+        "cost_no_model": 69880235.41
+      },
+      "test": {
+        "pr_auc": 0.01057448915487256,
+        "roc_auc": 0.6360112537520711,
+        "recall_at_p80": 0.0,
+        "threshold": 0.5,
+        "precision": 0.026264591439688716,
+        "recall": 0.31213872832369943,
+        "f1_macro": 0.5133966149229104,
+        "tp": 54,
+        "fp": 2002,
+        "fn": 119,
+        "tn": 47903,
+        "cost": 36694328.550000004,
+        "cost_no_model": 62317853.629999995
+      },
+      "test_precision_policy": {
+        "pr_auc": 0.01057448915487256,
+        "roc_auc": 0.6360112537520711,
+        "recall_at_p80": 0.0,
+        "threshold": 0.5,
+        "precision": 0.026264591439688716,
+        "recall": 0.31213872832369943,
+        "f1_macro": 0.5133966149229104,
+        "tp": 54,
+        "fp": 2002,
+        "fn": 119,
+        "tn": 47903,
+        "cost": 36694328.550000004,
+        "cost_no_model": 62317853.629999995
+      }
+    },
+    "logistic_regression": {
+      "val": {
+        "pr_auc": 0.11637031012483544,
+        "roc_auc": 0.9358038167651598,
+        "recall_at_p80": 0.005376344086021506,
+        "threshold": 0.8601783468738744,
+        "precision": 0.11727616645649433,
+        "recall": 0.5,
+        "f1_macro": 0.5899269581387572,
+        "tp": 93,
+        "fp": 700,
+        "fn": 93,
+        "tn": 38722,
+        "cost": 25303322.270000003,
+        "cost_no_model": 69880235.41
+      },
+      "test": {
+        "pr_auc": 0.0740793322528737,
+        "roc_auc": 0.9374177411069472,
+        "recall_at_p80": 0.0,
+        "threshold": 0.8601783468738744,
+        "precision": 0.07085828343313373,
+        "recall": 0.41040462427745666,
+        "f1_macro": 0.5552073587301409,
+        "tp": 71,
+        "fp": 931,
+        "fn": 102,
+        "tn": 48974,
+        "cost": 31069799.520000003,
+        "cost_no_model": 62317853.629999995
+      },
+      "test_precision_policy": {
+        "pr_auc": 0.0740793322528737,
+        "roc_auc": 0.9374177411069472,
+        "recall_at_p80": 0.0,
+        "threshold": 0.9999999922323296,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_macro": 0.4991248337184065,
+        "tp": 0,
+        "fp": 2,
+        "fn": 173,
+        "tn": 49903,
+        "cost": 62317903.629999995,
+        "cost_no_model": 62317853.629999995
+      }
+    },
+    "hist_gradient_boosting": {
+      "val": {
+        "pr_auc": 0.525068549225281,
+        "roc_auc": 0.9798270492487411,
+        "recall_at_p80": 0.2849462365591398,
+        "threshold": 0.08011330522821697,
+        "precision": 0.17906683480453972,
+        "recall": 0.7634408602150538,
+        "f1_macro": 0.6406043327950015,
+        "tp": 142,
+        "fp": 651,
+        "fn": 44,
+        "tn": 38771,
+        "cost": 15911476.06,
+        "cost_no_model": 69880235.41
+      },
+      "test": {
+        "pr_auc": 0.3913872848797767,
+        "roc_auc": 0.9775807560376275,
+        "recall_at_p80": 0.19653179190751446,
+        "threshold": 0.08011330522821697,
+        "precision": 0.12690355329949238,
+        "recall": 0.7225433526011561,
+        "f1_macro": 0.6033587810657259,
+        "tp": 125,
+        "fp": 860,
+        "fn": 48,
+        "tn": 49045,
+        "cost": 17577965.519999996,
+        "cost_no_model": 62317853.629999995
+      },
+      "test_precision_policy": {
+        "pr_auc": 0.3913872848797767,
+        "roc_auc": 0.9775807560376275,
+        "recall_at_p80": 0.19653179190751446,
+        "threshold": 0.7786703288449569,
+        "precision": 0.7777777777777778,
+        "recall": 0.24277456647398843,
+        "f1_macro": 0.6843065184210304,
+        "tp": 42,
+        "fp": 12,
+        "fn": 131,
+        "tn": 49893,
+        "cost": 46184659.31,
+        "cost_no_model": 62317853.629999995
+      }
+    }
+  }
+}

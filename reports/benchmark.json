@@ -1,0 +1,62 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "cpus": 2,
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "in_process_single_row_ms": {
+    "n": 2000,
+    "mean": 7.57,
+    "p50": 6.56,
+    "p95": 11.69,
+    "p99": 13.75,
+    "max": 31.71
+  },
+  "http_sequential_ms": {
+    "n": 3000,
+    "mean": 11.89,
+    "p50": 11.46,
+    "p95": 16.65,
+    "p99": 18.5,
+    "max": 31.25
+  },
+  "http_sequential_rps": 84.1,
+  "http_8_clients_ms": {
+    "n": 3200,
+    "mean": 101.42,
+    "p50": 96.33,
+    "p95": 160.85,
+    "p99": 195.25,
+    "max": 264.03
+  },
+  "http_8_clients_rps": 78.6,
+  "server_side_ms": {
+    "p50": 12.833331000024373,
+    "p95": 77.02438334998175,
+    "p99": 116.14448423991352,
+    "window": 6400
+  },
+  "batch": {
+    "1000": {
+      "records_per_sec_scoring": 103561.9,
+      "records_per_sec_end_to_end": 36224.0,
+      "seconds_total": 0.028
+    },
+    "10000": {
+      "records_per_sec_scoring": 269441.6,
+      "records_per_sec_end_to_end": 136706.9,
+      "seconds_total": 0.073
+    },
+    "50000": {
+      "records_per_sec_scoring": 422415.2,
+      "records_per_sec_end_to_end": 195648.3,
+      "seconds_total": 0.256
+    },
+    "200312": {
+      "records_per_sec_scoring": 291905.1,
+      "records_per_sec_end_to_end": 150484.6,
+      "seconds_total": 1.331
+    },
+    "cli_wall_seconds_200k": 2.31
+  }
+}

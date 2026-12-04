@@ -1,0 +1,233 @@
+{
+  "validation (days 22-25)": {
+    "overall": "OK",
+    "features": [
+      {
+        "feature": "amount",
+        "psi": 0.0003,
+        "ks_stat": 0.0151,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "oldbalance_org",
+        "psi": 0.0004,
+        "ks_stat": 0.0161,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "newbalance_orig",
+        "psi": 0.0001,
+        "ks_stat": 0.009,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "oldbalance_dest",
+        "psi": 0.0002,
+        "ks_stat": 0.0119,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "newbalance_dest",
+        "psi": 0.0001,
+        "ks_stat": 0.0141,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "hour_of_day",
+        "psi": 0.0002,
+        "ks_stat": 0.0099,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "orig_balance_error",
+        "psi": 0.0002,
+        "ks_stat": 0.0191,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "amount_to_orig_balance",
+        "psi": 0.0002,
+        "ks_stat": 0.0103,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "score",
+        "psi": 0.0001,
+        "ks_stat": 0.0134,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "type",
+        "psi": 0.0,
+        "ks_stat": NaN,
+        "missing_rate": 0.0,
+        "status": "OK"
+      }
+    ],
+    "mean_score": 0.010571459373260818,
+    "review_rate": 0.020021207836800645
+  },
+  "test (days 26-30)": {
+    "overall": "OK",
+    "features": [
+      {
+        "feature": "amount",
+        "psi": 0.0002,
+        "ks_stat": 0.0119,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "oldbalance_org",
+        "psi": 0.0003,
+        "ks_stat": 0.01,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "newbalance_orig",
+        "psi": 0.0004,
+        "ks_stat": 0.0089,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "oldbalance_dest",
+        "psi": 0.0001,
+        "ks_stat": 0.0086,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "newbalance_dest",
+        "psi": 0.0001,
+        "ks_stat": 0.0153,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "hour_of_day",
+        "psi": 0.0001,
+        "ks_stat": 0.0062,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "orig_balance_error",
+        "psi": 0.0002,
+        "ks_stat": 0.0211,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "amount_to_orig_balance",
+        "psi": 0.0003,
+        "ks_stat": 0.0144,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "score",
+        "psi": 0.0003,
+        "ks_stat": 0.0172,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "type",
+        "psi": 0.0002,
+        "ks_stat": NaN,
+        "missing_rate": 0.0,
+        "status": "OK"
+      }
+    ],
+    "mean_score": 0.010143639253803747,
+    "review_rate": 0.019669315867247093
+  },
+  "injected incident": {
+    "overall": "ALERT",
+    "features": [
+      {
+        "feature": "amount",
+        "psi": 0.3147,
+        "ks_stat": 0.1924,
+        "missing_rate": 0.0,
+        "status": "ALERT"
+      },
+      {
+        "feature": "oldbalance_org",
+        "psi": 0.0004,
+        "ks_stat": 0.0106,
+        "missing_rate": 0.2017,
+        "status": "ALERT"
+      },
+      {
+        "feature": "newbalance_orig",
+        "psi": 0.0004,
+        "ks_stat": 0.0087,
+        "missing_rate": 0.2017,
+        "status": "ALERT"
+      },
+      {
+        "feature": "oldbalance_dest",
+        "psi": 0.0001,
+        "ks_stat": 0.0086,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "newbalance_dest",
+        "psi": 0.0001,
+        "ks_stat": 0.0153,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "hour_of_day",
+        "psi": 0.0001,
+        "ks_stat": 0.0062,
+        "missing_rate": 0.0,
+        "status": "OK"
+      },
+      {
+        "feature": "orig_balance_error",
+        "psi": 4.2908,
+        "ks_stat": 0.5988,
+        "missing_rate": 0.2017,
+        "status": "ALERT"
+      },
+      {
+        "feature": "amount_to_orig_balance",
+        "psi": 0.6331,
+        "ks_stat": 0.3606,
+        "missing_rate": 0.2017,
+        "status": "ALERT"
+      },
+      {
+        "feature": "score",
+        "psi": 0.422,
+        "ks_stat": 0.1078,
+        "missing_rate": 0.0,
+        "status": "ALERT"
+      },
+      {
+        "feature": "type (unseen: CRYPTO)",
+        "psi": 0.3078,
+        "ks_stat": NaN,
+        "missing_rate": 0.0,
+        "status": "ALERT"
+      }
+    ],
+    "mean_score": 0.008015134440922661,
+    "review_rate": 0.020348256719517552
+  }
+}

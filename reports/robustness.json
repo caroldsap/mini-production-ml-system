@@ -1,0 +1,232 @@
+[
+  {
+    "case": "valid, all fields",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "review",
+    "p": 0.670621,
+    "mode": "model",
+    "note": ""
+  },
+  {
+    "case": "all 4 balance fields null",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "allow",
+    "p": 0.038747,
+    "mode": "model",
+    "note": "missing fields imputed with training medians: oldbalance_org,newbalance_orig,oldbalance_dest,newbalance_dest,d"
+  },
+  {
+    "case": "optional fields omitted",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "allow",
+    "p": 0.038747,
+    "mode": "model",
+    "note": "missing fields imputed with training medians: oldbalance_org,newbalance_orig,oldbalance_dest,newbalance_dest,d"
+  },
+  {
+    "case": "unseen type 'CRYPTO'",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "review",
+    "p": 0.523671,
+    "mode": "model",
+    "note": "unseen transaction type 'CRYPTO' (not in training; escalated to manual review)"
+  },
+  {
+    "case": "lower-case type 'transfer'",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "review",
+    "p": 0.670621,
+    "mode": "model",
+    "note": ""
+  },
+  {
+    "case": "extreme outlier amount 9e12",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "review",
+    "p": 0.544116,
+    "mode": "model",
+    "note": "amount above training p99.9 (2931370); clipped before scoring; oldbalance_org above training p99.9 (10470431);"
+  },
+  {
+    "case": "amount above hard cap 1e14",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "negative amount",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "amount = string 'abc'",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "amount = NaN literal",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "missing required 'amount'",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "unknown extra field",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "step = 0",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "empty transaction_id",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "JSON array instead of object",
+    "http": 422,
+    "expected": 422,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "validation_error"
+  },
+  {
+    "case": "malformed JSON body",
+    "http": 400,
+    "expected": 400,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "invalid_json"
+  },
+  {
+    "case": "no Content-Type / plain text",
+    "http": 400,
+    "expected": 400,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "invalid_json"
+  },
+  {
+    "case": "oversize body (>16 KB)",
+    "http": 413,
+    "expected": 413,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "payload_too_large"
+  },
+  {
+    "case": "GET on /predict",
+    "http": 405,
+    "expected": 405,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "method_not_allowed"
+  },
+  {
+    "case": "unknown route",
+    "http": 404,
+    "expected": 404,
+    "passed": true,
+    "decision": null,
+    "p": null,
+    "mode": null,
+    "note": "not_found"
+  },
+  {
+    "case": "INJECTED model exception (rule hit)",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "review",
+    "p": 0.9,
+    "mode": "fallback",
+    "note": "model unavailable: heuristic fallback used"
+  },
+  {
+    "case": "INJECTED model exception (benign tx)",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "allow",
+    "p": 0.003652,
+    "mode": "fallback",
+    "note": "model unavailable: heuristic fallback used"
+  },
+  {
+    "case": "model artifacts missing; /health=degraded",
+    "http": 200,
+    "expected": 200,
+    "passed": true,
+    "decision": "review",
+    "p": 0.9,
+    "mode": "fallback",
+    "note": "model unavailable: heuristic fallback used"
+  }
+]

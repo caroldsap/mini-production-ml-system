@@ -1,0 +1,5 @@
+data/transactions.csv
+__pycache__/
+.pytest_cache/
+*.pyc
+/tmp/
